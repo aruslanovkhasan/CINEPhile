@@ -1,0 +1,74 @@
+$Montserrat: ('Montserrat-Bold', 700),
+             ('Montserrat-BoldItalic', 701),
+             ('Montserrat-Regular', 400),
+             ('Montserrat-Light', 300);
+@each $name,$weigth in $Montserrat {
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('@/assets/fonts/Montserrat/#{$name}.ttf');
+    font-weight: $weigth;
+  }
+}
+
+$Raleway: ('Raleway-Bold', 700),
+          ('Raleway-Regular', 400);
+    
+@each $name,$weigth in $Raleway {
+  @font-face {
+    font-family: 'Raleway';
+    src: url('@/assets/fonts/Raleway/#{$name}.ttf');
+    font-weight: $weigth;
+  }
+}
+
+@font-face {
+  font-family: 'FontAwesome';
+  src: url('../fonts/webfonts/fa-solid-900.woff2');
+  font-weight: 900;
+}
+.fa-solid{
+  font-family: 'FontAwesome';
+  font-weight: 900;
+}
+
+.fa-arrow-left{
+  &::before{
+    content: '\f060';
+    font-style: normal;
+    font-size: 25px;  
+    color: black;
+  }
+}
+.fa-arrow-right{
+  &::before{
+    content: '\f061';
+    font-style: normal;
+    font-size: 25px;  
+    color: black;
+  }
+}
+.fa-search{
+  &::before{
+    content: '\f002';
+    font-style: normal;
+    font-size: 25px;  
+    color: white;
+  }
+}
+.fa-play{
+  transition: .5s;
+  &::before{
+    content: '\f04b';
+    font-style: normal;
+    font-size: 25px;  
+    color: white;
+  }
+}
+.fa-x{
+  &::before{
+    content: 'X';
+    font-style: normal;
+    font-size: 25px;  
+    color: red;
+  }
+}

@@ -1,0 +1,121 @@
+.nav {
+  background: rgba(20, 20, 20, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  transition: .5s;
+  &.active{
+    background: black;
+  }
+  @include media(768){
+    padding: 10px 0;
+  }
+  & .menu{
+    width: 30px;
+    height: 20px;
+    position: relative;
+    display: none;
+    &.active span{
+      transform: scale(0);
+    }
+    @include media(768){
+      display: block;
+    }
+    &__span{
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: white;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: .3s;
+    }
+    &::before,
+    &::after{
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: white;
+      height: 2px;
+      transition: .3s;
+    }
+    &::before{
+      top: 0;
+    }
+    &::after{
+      bottom: 0;
+    }
+    &.active::before{
+      transform: rotate(-50deg);
+      top: 9px;
+    }
+    &.active::after{
+      transform: rotate(50deg);
+      bottom: 9px;
+    }
+   
+  }
+  &__box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__list {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    @include media(768){
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 50%;
+      background: rgba(0, 0, 0, 0.9);
+      flex-direction: column;
+      margin-top: 65px;
+      backdrop-filter: blur(5px);
+      transform: translateX(100%);
+      transition: .3s;
+    }
+    &.active{
+      transform: translateX(0);
+    }
+  }
+  &__link {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 35px 5px;
+    display: flex;
+    position: relative;
+    &.router-link-active{
+      color: white;
+    }
+    &.router-link-active::after{
+      content: '';
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      animation: ball 0.3s linear forwards;
+    }
+  } 
+}
+@keyframes ball {
+  0%{
+    left: 0;
+    transform: translateX(0);
+    background: transparent;
+  }
+  100%{
+    left: 50%;
+    transform: translateX(-50%);
+    background: #149A03;
+  }
+}
